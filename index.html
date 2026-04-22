@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Last Labs — Store</title>
+<title>LAST LABS — Plugins para Minecraft Bedrock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -824,15 +824,16 @@
   <section class="hero">
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
-    <p class="hero-eyebrow">// Bem-vindo ao laboratório</p>
+    <p class="hero-eyebrow">// Minecraft Bedrock</p>
     <h1>
       <span class="line1">Last Labs</span>
-      <span class="line2">Store</span>
+      <span class="line2">Plugins</span>
     </h1>
-    <p>Plugins premium e mapas customizados para elevar seu servidor Minecraft ao próximo nível. Qualidade de laboratório, entrega garantida.</p>
+    <p>Plugins premium e mapas customizados para <b style="color:var(--accent)">Minecraft Bedrock</b>. Compra direta via Discord <b style="color:var(--accent2)">@ystolenfps</b> — entrega garantida, suporte 24h.</p>
     <div class="hero-btns">
       <button class="btn-primary" onclick="showPage('plugins')">Ver Plugins →</button>
       <button class="btn-outline" onclick="showPage('maps')">Explorar Mapas</button>
+      <a class="btn-outline" href="https://discord.com/users/ystolenfps" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem">💬 Discord @ystolenfps</a>
     </div>
   </section>
   <section style="padding-top:0">
@@ -902,41 +903,37 @@
   <div class="checkout-box">
     <div id="checkoutForm">
       <h3>Finalizar Pedido</h3>
-      <p>Preencha os dados para concluir sua compra.</p>
+      <p>Preencha os dados — você será redirecionado ao Discord <span style="color:var(--accent)">@ystolenfps</span> para concluir a compra.</p>
       <div class="order-summary-mini" id="checkoutSummary"></div>
       <div class="form-group">
-        <label>Nome completo</label>
-        <input type="text" id="fName" placeholder="Seu nome completo">
+        <label>Nome / Nick</label>
+        <input type="text" id="fName" placeholder="Seu nome ou nick in-game">
       </div>
       <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="fEmail" placeholder="seu@email.com">
+        <label>Seu Discord</label>
+        <input type="text" id="fDiscord" placeholder="@seuusuario">
       </div>
       <div class="form-group">
-        <label>Discord (para entrega)</label>
-        <input type="text" id="fDiscord" placeholder="usuario#0000 ou @usuario">
-      </div>
-      <div class="form-group">
-        <label>Forma de pagamento</label>
-        <select id="fPayment">
-          <option value="">Selecione...</option>
-          <option value="pix">PIX (desconto 5%)</option>
-          <option value="cartao">Cartão de Crédito</option>
-          <option value="boleto">Boleto Bancário</option>
-        </select>
+        <label>Versão do Minecraft Bedrock</label>
+        <input type="text" id="fVersion" placeholder="Ex: 1.21.50">
       </div>
       <div class="form-group">
         <label>Observações (opcional)</label>
-        <input type="text" id="fNotes" placeholder="Ex: versão do servidor, observações...">
+        <input type="text" id="fNotes" placeholder="Ex: requisitos do servidor, detalhes extras...">
       </div>
-      <button class="checkout-btn" onclick="submitOrder()" style="margin-top:0.5rem">Confirmar Pedido →</button>
-      <p class="netlify-note">🔒 Formulário processado via Netlify Forms. Dados seguros.</p>
+      <button class="checkout-btn" onclick="submitOrder()" style="margin-top:0.5rem">Enviar Pedido ao Discord →</button>
+      <p class="netlify-note">💬 O resumo do pedido será copiado e você será levado ao Discord para falar com <b>@ystolenfps</b>.</p>
     </div>
     <div id="checkoutSuccess" class="success-screen" style="display:none">
       <div class="success-icon">✓</div>
-      <h3 style="margin-bottom:0.5rem">Pedido Confirmado!</h3>
-      <p style="color:var(--muted);line-height:1.6">Obrigado! Você receberá confirmação no email em breve. Nossa equipe entrará em contato via Discord em até 24h para entrega do produto.</p>
-      <button class="btn-primary" style="margin-top:1.5rem" onclick="closeCheckout()">Fechar</button>
+      <h3 style="margin-bottom:0.5rem">Pedido Pronto!</h3>
+      <p style="color:var(--muted);line-height:1.6;margin-bottom:1rem">Seu pedido foi <b style="color:var(--accent)">copiado</b> para a área de transferência. Agora é só abrir o Discord, chamar <b style="color:var(--accent2)">@ystolenfps</b> e colar a mensagem para concluir a compra.</p>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1rem;margin:1rem 0;font-family:'Space Mono',monospace;font-size:0.75rem;color:var(--muted);text-align:left;max-height:180px;overflow-y:auto;white-space:pre-wrap" id="orderPreview"></div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem">
+        <a href="https://discord.com/app" target="_blank" rel="noopener" class="checkout-btn" style="flex:1;text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center;gap:0.5rem">💬 Abrir Discord</a>
+        <button class="btn-outline" style="flex:1" onclick="copyOrderAgain()">📋 Copiar Novamente</button>
+      </div>
+      <button class="btn-cancel" style="margin-top:0.75rem;width:100%" onclick="closeCheckout()">Fechar</button>
     </div>
   </div>
 </div>
@@ -1015,18 +1012,12 @@
 <div class="toast" id="toast"></div>
 
 <footer>
-  <p>© 2025 <span>Last Labs</span> — Todos os direitos reservados</p>
-  <p style="margin-top:0.5rem;opacity:0.4">// plugins & maps crafted with passion</p>
+  <p>© 2025 <span>Last Labs</span> — Plugins & Mapas para Minecraft Bedrock</p>
+  <p style="margin-top:0.5rem;opacity:0.4">// compras via Discord @ystolenfps</p>
   <p style="margin-top:1.5rem;opacity:0.2;font-size:0.7rem">
     <span onclick="triggerAdmin()" style="cursor:pointer;user-select:none">▲</span>
   </p>
 </footer>
-
-<!-- Netlify Hidden Form -->
-<form name="lastlabs-order" netlify netlify-honeypot="bot-field" hidden>
-  <input name="name"><input name="email"><input name="discord">
-  <input name="payment"><input name="items"><input name="total"><input name="notes">
-</form>
 
 <script>
 // ===== DATA =====
@@ -1301,30 +1292,71 @@ function closeCheckout() {
   document.getElementById('checkoutModal').classList.remove('open');
 }
 
+let lastOrderText = '';
+
 function submitOrder() {
   const name = document.getElementById('fName').value.trim();
-  const email = document.getElementById('fEmail').value.trim();
-  const payment = document.getElementById('fPayment').value;
-  if (!name || !email || !payment) { showToast('⚠️ Preencha nome, email e pagamento!'); return; }
   const discord = document.getElementById('fDiscord').value.trim();
+  if (!name || !discord) { showToast('⚠️ Preencha nome e Discord!'); return; }
+  const version = document.getElementById('fVersion').value.trim();
   const notes = document.getElementById('fNotes').value.trim();
   const total = cart.reduce((s,i) => s + i.price, 0);
-  const items = cart.map(i => i.name).join(', ');
-  // Netlify Forms submission
-  const fd = new FormData();
-  fd.append('form-name','lastlabs-order');
-  fd.append('name', name);
-  fd.append('email', email);
-  fd.append('discord', discord);
-  fd.append('payment', payment);
-  fd.append('items', items);
-  fd.append('total', `R$ ${total.toFixed(2)}`);
-  fd.append('notes', notes);
-  fetch('/', { method:'POST', body:fd }).catch(() => {});
+  const orderId = 'LL-' + Date.now().toString(36).toUpperCase();
+
+  const itemsLines = cart.map(i => `• ${i.name} — R$ ${i.price.toFixed(2).replace('.',',')}`).join('\n');
+  lastOrderText =
+`╔══════════════════════════╗
+  🧪 LAST LABS — NOVO PEDIDO
+╚══════════════════════════╝
+Pedido: ${orderId}
+Cliente: ${name}
+Discord: ${discord}
+Bedrock: ${version || '(não informado)'}
+
+— Itens —
+${itemsLines}
+
+TOTAL: R$ ${total.toFixed(2).replace('.',',')}
+
+${notes ? 'Obs: ' + notes + '\n' : ''}Enviado via lastlabs.store`;
+
+  copyToClipboard(lastOrderText);
+  document.getElementById('orderPreview').textContent = lastOrderText;
   document.getElementById('checkoutForm').style.display = 'none';
   document.getElementById('checkoutSuccess').style.display = 'block';
+  showToast('📋 Pedido copiado! Abrindo Discord...');
+
+  setTimeout(() => {
+    window.open('https://discord.com/app', '_blank', 'noopener');
+  }, 600);
+
   cart = [];
   updateCart();
+}
+
+function copyToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function copyOrderAgain() {
+  if (!lastOrderText) return;
+  copyToClipboard(lastOrderText);
+  showToast('📋 Pedido copiado novamente!');
 }
 
 // ===== ADMIN =====
