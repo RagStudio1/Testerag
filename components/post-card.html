@@ -1,0 +1,56 @@
+<a
+  href="/post/<%= post.slug %>"
+  class="h-full flex flex-col group rounded-[0.7rem] overflow-hidden
+  ring-offset-4 ring-offset-background border-2 shadow border-white/10 bg-white/[1%] backdrop-blur-sm hover:border-primary transition-all
+  <% if is_compact %> hover:scale-[98%] <% else %> hover:scale-[102%] <% endif %>"
+>
+  <div class="overflow-hidden relative border-b-2 border-white/10">
+    <img
+      class="transition object-cover w-full aspect-video group-hover:scale-105"
+      src="<% if post.image %><%= post.image %><% else %><%= 'public/assets/templates/KOPY/no-image.png' | cdn %><% endif %>"
+      alt="<%= post.title %>"
+      loading="lazy"
+    />
+
+    <div class="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent pointer-events-none"></div>
+
+    <div
+      class="absolute bottom-2 left-2 h-6 rounded-md text-xs bg-background/80 backdrop-blur-sm px-1.5
+      border border-white/10 inline-flex gap-1 items-center whitespace-nowrap"
+    >
+      <i data-lucide="calendar" class="size-3.5 text-primary"></i>
+      <span class="font-medium text-muted-foreground"><%= post.published_at %></span>
+    </div>
+  </div>
+
+  <div class="p-3 sm:p-4 flex flex-col h-full flex-1">
+    <p class="text-sm sm:text-base font-semibold line-clamp-2 leading-snug mb-2 group-hover:text-primary transition-colors">
+      <%= post.title %>
+    </p>
+
+    <% if post.excerpt != blank %>
+      <p class="text-xs sm:text-sm text-muted-foreground line-clamp-3 leading-relaxed mb-3">
+        <%= post.excerpt %>
+      </p>
+    <% endif %>
+
+    <div class="detail-dash mt-auto mb-3"></div>
+
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 text-xs text-muted-foreground min-w-0">
+        <% if post.author != blank %>
+          <i data-lucide="user" class="size-3.5 shrink-0 text-primary"></i>
+          <span class="truncate"><%= post.author %></span>
+        <% else %>
+          <i data-lucide="book-open" class="size-3.5 shrink-0 text-primary"></i>
+          <span class="truncate">Artigo</span>
+        <% endif %>
+      </div>
+
+      <span class="text-xs sm:text-sm font-semibold text-primary inline-flex items-center gap-1 group-hover:gap-2 transition-all whitespace-nowrap">
+        Ler artigo
+        <i data-lucide="arrow-right" class="size-4"></i>
+      </span>
+    </div>
+  </div>
+</a>

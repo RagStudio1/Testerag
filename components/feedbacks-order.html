@@ -1,0 +1,52 @@
+<% load "feedbacks" %>
+
+<% if order.status == 'APPROVED' and feedback_settings and feedback_settings.active %>
+  <% if order_feedback %>
+    <div class="border rounded-cc p-4 bg-muted backdrop-blur-sm space-y-3">
+      <div class="flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="size-5 text-emerald-500"></i>
+        <h2 class="font-semibold">Avaliação enviada</h2>
+      </div>
+      <div class="flex items-center gap-1">
+        <% for i in (1..5) %>
+          <i data-lucide="star" class="size-5 <% if i <= order_feedback.rating %>fill-yellow-400 text-yellow-400<% else %>text-muted-foreground<% endif %>"></i>
+        <% endfor %>
+      </div>
+      <% if order_feedback.message %>
+        <p class="text-sm text-muted-foreground">“<%= order_feedback.message %>”</p>
+      <% endif %>
+      <p class="text-xs text-muted-foreground">Obrigado pelo seu feedback!</p>
+    </div>
+  <% else %>
+    <div id="feedback-card" data-order-id="<%= order.internal_id %>" class="border rounded-cc p-4 bg-muted backdrop-blur-sm space-y-4">
+      <div class="space-y-1">
+        <h2 class="font-semibold">Avalie sua compra</h2>
+        <p class="text-sm text-muted-foreground">Conte como foi sua experiência com este pedido.</p>
+      </div>
+
+      <div id="feedback-stars" class="flex items-center gap-1">
+        <% for i in (1..5) %>
+          <button type="button" class="feedback-star text-muted-foreground transition-all duration-200 ease-out hover:scale-110 active:scale-95 hover:text-yellow-400" data-value="<%= i %>" aria-label="<%= i %> estrela(s)">
+            <i data-lucide="star" class="size-7 fill-transparent transition-colors duration-200 ease-out"></i>
+          </button>
+        <% endfor %>
+      </div>
+
+      <% if feedback_settings.suggestions and feedback_settings.suggestions.size > 0 %>
+        <div id="feedback-suggestions" class="flex flex-wrap gap-2">
+          <% for suggestion in feedback_settings.suggestions %>
+            <button type="button" class="feedback-suggestion btn-secondary p-3 text-xs h-7" data-suggestion="<%= suggestion %>">
+              <%= suggestion %>
+            </button>
+          <% endfor %>
+        </div>
+      <% endif %>
+
+      <textarea id="feedback-message" rows="3" maxlength="500" class="w-full resize-none" placeholder="Escreva um comentário (opcional)"></textarea>
+
+      <button type="button" id="feedback-submit" class="btn-primary h-10 w-full" onclick="submitFeedback()">
+        Enviar avaliação
+      </button>
+    </div>
+  <% endif %>
+<% endif %>

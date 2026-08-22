@@ -1,0 +1,132 @@
+<% assign top_announce = config.top_announce | replace: '[', '<span class="font-semibold bg-background px-1.5 py-0.5 rounded">' | replace: ']', '</span>' %>
+<% assign top_announce_link = config.top_announce_link %>
+<% if top_announce != blank %>
+  <a
+    id="top-announce"
+    class="text-center text-sm sm:text-base w-full bg-primary p-2 flex items-center justify-center gap-3 relative z-10"
+    <% if top_announce_link != blank %> href="<%= top_announce_link %>" <% endif %>
+  >
+    <p class="font-medium"><%= top_announce %></p>
+  </a>
+
+  <% if top_announce_link != blank %>
+  <script>
+    const top_announce_el = document.getElementById('top-announce')
+    if (top_announce_el) {
+      const target = new URL(top_announce_el.href).host === window.location.host ? '_self' : '_blank'
+      top_announce_el.setAttribute('target', target)
+    }
+  </script>
+  <% endif %>
+<% endif %>
+
+<header class="sticky z-20 top-0 backdrop-blur-md py-4 flex items-center border-b bg-background/80">
+  <% load "widget", type: "top_donators" %>
+  <div class="container">
+    <nav class="flex items-center justify-between sm:flex-row relative">
+      <div class="flex items-center justify-between w-full sm:w-auto gap-4">
+        <a href="/" class="flex items-center gap-2 shrink-0">
+          <% if theme.logo != blank %>
+            <img src="<%= theme.logo %>" class="size-12 rounded-md object-contain" />
+          <% endif %>
+
+          <div class="flex items-center gap-2">
+            <h1 class="items-center gap-1 font-semibold tracking-tighter overflow-hidden">
+              <%= store.name %>
+            </h1>
+
+            <div class="relative">
+              <i data-lucide="badge" class="size-6 text-white fill-blue-500 stroke-blue-500"></i>
+              <i data-lucide="check" class="absolute size-3.5 text-white top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10"></i>
+            </div>
+          </div>
+        </a>
+
+        <div class="hidden relative ms-6 lg:ms-0 md:block <% if widget.top_donators == blank %>lg:absolute lg:left-1/2 lg:-translate-x-1/2<% endif %>">
+          <i data-lucide="search" class="size-5 absolute left-7 sm:left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold pointer-events-none"></i>
+          <input
+            autocomplete="off"
+            id="search-bar"
+            class="transition-all ps-9 placeholder:text-muted-foreground border-2 border-white/5 rounded-full h-10 w-full sm:w-[320px] <% if widget.top_donators %>lg:w-[280px]<% else %>lg:w-[410px]<% endif %> bg-white/5"
+            placeholder="Buscar produto"
+          />
+
+          <div id="search-result" class="absolute top-12 left-0 w-full max-w-[410px] z-50 max-h-[400px] border bg-background border-white/10 rounded-xl overflow-auto hidden shadow-2xl">
+          </div>
+        </div>
+      </div>
+
+      <% if widget.top_donators %>
+        <div class="top-donators-pill hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-3 px-4 h-10 rounded-full bg-white/5 border border-white/10 text-sm overflow-hidden">
+          <% for donator in widget.top_donators.data %>
+            <% if forloop.index0 < 3 %>
+            <div class="flex items-center gap-1.5">
+              <% if forloop.index0 == 0 %>
+                <img src="<%= '/public/assets/images/medal-1.png' | cdn %>" alt="1º" class="size-5 object-contain" />
+              <% elsif forloop.index0 == 1 %>
+                <img src="<%= '/public/assets/images/medal-2.png' | cdn %>" alt="2º" class="size-5 object-contain" />
+              <% elsif forloop.index0 == 2 %>
+                <img src="<%= '/public/assets/images/medal-3.png' | cdn %>" alt="3º" class="size-5 object-contain" />
+              <% else %>
+                <img src="<%= '/public/assets/images/medal-1.png' | cdn %>" alt="" class="size-5 object-contain grayscale" />
+              <% endif %>
+              <span class="font-medium truncate max-w-[80px]"><%= donator.username %></span>
+              <% if widget.top_donators.show_amount %>
+                <span class="text-muted-foreground text-[10px]"><%= donator.spent %></span>
+              <% endif %>
+            </div>
+            <% endif %>
+          <% endfor %>
+        </div>
+      <% endif %>
+
+      <ul class="flex gap-3 items-center text-sm relative z-10">
+        <li class="md:hidden">
+          <button onclick="toggleMobileSearch()" class="w-9 h-9 border sm:h-9 sm:w-9 font-semibold hover:bg-white/10 transition-colors rounded-cc flex items-center justify-center">
+            <i data-lucide="search" class="w-4 h-4"></i>
+          </button>
+        </li>
+        <li>
+          <a href="/blog" class="w-9 h-9 border sm:h-9 sm:w-9 font-semibold hover:bg-white/10 transition-colors rounded-cc flex items-center justify-center" title="Blog">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+            <span class="sr-only">Blog</span>
+          </a>
+        </li>
+        <li>
+          <% render 'components/support-dropdown' %>
+        </li>
+        <% if store.auth %>
+          <li>
+            <% if user %>
+              <% render 'components/profile-dropdown' %>
+            <% else %>
+              <a href="/login" class="w-9 p-0 sm:w-auto sm:px-4 btn-secondary">
+                <i data-lucide="user" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Entrar</span>
+              </a>
+            <% endif %>
+          </li>
+        <% endif %>
+        <li>
+          <button onclick="openCart()" class="w-9 p-0 sm:w-auto sm:px-4 btn-primary open-cart">
+            <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Carrinho</span>
+          </button>
+        </li>
+      </ul>
+    </nav>
+
+    <div id="mobile-search-container" class="relative mt-2 md:hidden hidden">
+      <i data-lucide="search" class="size-5 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground font-semibold pointer-events-none"></i>
+      <input
+        autocomplete="off"
+        id="search-bar-mobile"
+        class="transition-all ps-9 placeholder:text-muted-foreground border-2 border-white/5 rounded-full w-full h-10 bg-white/5"
+        placeholder="Buscar produto"
+      />
+
+      <div id="search-result-mobile" class="absolute top-12 left-0 w-full z-50 max-h-[400px] border bg-background border-white/10 rounded-xl overflow-auto hidden shadow-2xl">
+      </div>
+    </div>
+  </div>
+</header>

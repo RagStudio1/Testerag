@@ -1,0 +1,86 @@
+<div class="mt-auto relative">
+  <div class="absolute top-[-300px] left-0 w-full pointer-events-none">
+    <div class="footer-bg"></div>
+  </div>
+
+  <footer class="bg-background/80 backdrop-blur-md z-10 relative overflow-hidden">
+    <div class="py-6 border-t">
+      <div class="container flex justify-between items-center flex-wrap gap-4">
+        <div>
+          <a href="/" class="w-fit flex items-center gap-2">
+            <% if theme.logo %>
+              <img src="<%= theme.logo %>" class="w-[50px] h-[50px] object-contain" />
+            <% endif %>
+            <h1 class="text-lg font-bold text-white">
+              <%= store.name %>
+            </h1>
+          </a>
+
+          <% if theme.description != blank %>
+            <p class="text-muted-foreground text-sm max-w-md mb-2"><%= theme.description %></p>
+          <% endif %>
+
+          <% if store.business != blank %>
+            <div class="mb-6">
+              <% if store.business.email %>
+                <p class="text-muted-foreground text-sm mt-2">
+                  Email para contato: 
+                  <a 
+                    href="mailto:<%= store.business.email %>" 
+                    class="text-foreground font-semibold"
+                  >
+                    <%= store.business.email %>
+                  </a>
+                </p>
+              <% endif %>
+
+              <% if store.business.cnpj %>
+                <p class="text-muted-foreground text-sm">
+                  CNPJ: <span class="text-foreground font-semibold"><%= store.business.cnpj %> - <%= store.business.name %></span>
+                </p>
+              <% endif %>
+            </div>
+          <% endif %>
+      
+          <p class="text-muted-foreground text-sm flex items-center gap-1.5">
+            Desenvolvido com 
+            <a href="https://centralcart.com.br" target="_blank" class="text-primary inline-flex">
+              <img class="h-4" src="<%= 'public/assets/templates/KOPY/centralcart-logo-white.png' | cdn %>" />
+            </a>
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <% for pair in socials %>
+            <% assign social = pair[0] %>
+            <% assign social_url = pair[1] %>
+            <% if social_url %>
+              <% assign social_image = '/public/assets/images/brands/' | append: social | append: '.svg' %>
+              <a 
+                class="rounded-full w-10 h-10 flex justify-center items-center bg-secondary/10 
+                ring-2 ring-secondary/80 ring-secondary hover:bg-secondary/20" 
+                href="<%= social_url %>" target="_blank" aria-label="<%= social | capitalize %>">
+                <svg 
+                  class="w-5 h-5 bg-foreground" 
+                  style="mask-position:center;mask-repeat:no-repeat;mask-size:contain;
+                  mask-image:url('<%= social_image | cdn %>');
+                  -webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;
+                  -webkit-mask-image:url('<%= social_image | cdn %>');"
+                ></svg>
+              </a>
+            <% endif %>
+          <% endfor %>
+        </div>
+      </div>
+    </div>
+  
+    <div class="py-6 border-t">
+      <div class="container flex justify-between items-center text-sm text-muted-foreground">
+        <p>Copyright © <%= "now" | date: "%Y" %> - <%= store.name %>.</p>
+        <div class="flex items-center gap-4">
+          <a href="/blog" class="hover:underline">Blog</a>
+          <a href="/terms" class="hover:underline">Termos e condições</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

@@ -1,0 +1,88 @@
+<% load "package_feedbacks", package_id: package.id, limit: 100 %>
+
+<% if feedback_settings and feedback_settings.active and package_feedback_summary and package_feedback_summary.total > 0 %>
+  <% assign summary = package_feedback_summary %>
+
+  <% capture summary_html %>
+    <div class="flex gap-4">
+      <div class="flex flex-col items-center justify-center flex-shrink-0">
+        <span class="text-4xl font-bold leading-none text-primary"><%= summary.average_label %></span>
+        <div class="flex items-center gap-0.5 mt-1.5">
+          <% for i in (1..5) %>
+            <i data-lucide="star" class="size-3.5 <% if i <= summary.average_rounded %>text-primary fill-primary<% else %>text-muted-foreground/30<% endif %>"></i>
+          <% endfor %>
+        </div>
+        <span class="text-xs text-muted-foreground mt-1">
+          <%= summary.total %> avaliaç<% if summary.total == 1 %>ão<% else %>ões<% endif %>
+        </span>
+      </div>
+
+      <div class="flex-1 space-y-1.5 self-center">
+        <% for d in summary.distribution %>
+          <div class="flex items-center gap-2">
+            <span class="w-2 text-right text-xs text-muted-foreground"><%= d.stars %></span>
+            <i data-lucide="star" class="size-3 text-primary fill-primary flex-shrink-0"></i>
+            <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/10">
+              <div class="h-full rounded-full bg-primary" style="--bar: <%= d.percent %>%; width: var(--bar)"></div>
+            </div>
+          </div>
+        <% endfor %>
+      </div>
+    </div>
+  <% endcapture %>
+
+  <div class="p-4 bg-muted backdrop-blur-sm border rounded-cc space-y-4">
+    <div class="flex gap-1.5 items-center">
+      <i data-lucide="star" class="text-secondary"></i>
+      <p class="font-medium">Avaliações</p>
+    </div>
+
+    <%= summary_html %>
+
+    <div class="space-y-4 border-t border-border pt-4">
+      <% for feedback in package_feedbacks limit: 3 %>
+        <% render 'components/feedback-review', feedback: feedback %>
+      <% endfor %>
+    </div>
+
+    <% if summary.total > 3 %>
+      <button type="button" onclick="openDialog('package-feedbacks')" class="btn-outline h-9 w-full">
+        Ver mais avaliações
+      </button>
+    <% endif %>
+  </div>
+
+  <% capture feedbacks_dialog_content %>
+    <div class="flex flex-col md:flex-row gap-6">
+      <div class="md:w-72 flex-shrink-0 space-y-4">
+        <%= summary_html %>
+
+        <div class="relative">
+          <select id="package-feedbacks-filter" class="w-full h-9 pr-8">
+            <option value="all">Todas as notas (<%= summary.total %>)</option>
+            <% for d in summary.distribution %>
+              <% if d.count > 0 %>
+                <option value="<%= d.stars %>"><%= d.stars %> estrela<% if d.stars > 1 %>s<% endif %> (<%= d.count %>)</option>
+              <% endif %>
+            <% endfor %>
+          </select>
+          <i data-lucide="chevron-down" class="size-4 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-muted-foreground"></i>
+        </div>
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <div id="package-feedbacks-list" class="space-y-5 max-h-[50vh] overflow-auto md:pr-2">
+          <% for feedback in package_feedbacks %>
+            <% render 'components/feedback-review', feedback: feedback %>
+          <% endfor %>
+          <p id="package-feedbacks-empty" class="hidden py-6 text-center text-sm text-muted-foreground">
+            Nenhuma avaliação com essa nota.
+          </p>
+          <div id="package-feedbacks-sentinel" class="h-px w-full"></div>
+        </div>
+      </div>
+    </div>
+  <% endcapture %>
+
+  <% render 'components/dialog', id: 'package-feedbacks', title: 'Veja as avaliações do produto', content: feedbacks_dialog_content, width: '780px' %>
+<% endif %>

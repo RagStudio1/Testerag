@@ -1,0 +1,164 @@
+<% assign has_socials = false %>
+<% for pair in socials %>
+  <% if pair[1] and pair[1] != blank %>
+    <% assign has_socials = true %>
+    <% break %>
+  <% endif %>
+<% endfor %>
+
+<% assign has_hours = false %>
+<% if store.business.hours and store.business.hours.enabled %>
+  <% assign has_hours = true %>
+<% endif %>
+
+<% if store.business.email or has_socials or has_hours %>
+  <div class="relative">
+    <button 
+      class="w-9 h-9 border sm:h-9 sm:w-9 font-semibold hover:bg-white/10 transition-colors rounded-cc flex items-center justify-center group" 
+      onclick="handleSupportMenu()" 
+      id="support-button"
+    >
+      <i data-lucide="headset" class="w-4 h-4"></i>
+      <span class="sr-only">Suporte</span>
+    </button>
+    
+    <div 
+      class="max-h-[calc(100vh-4rem-2.25rem)] overflow-y-auto absolute top-16 bg-background p-3 -right-12 sm:right-0 rounded-cc 
+      border border-foreground/10 w-fit origin-top-right 
+      scale-75 transition-all invisible opacity-0 duration-200" 
+      id="support-menu"
+    >
+      <div class="flex justify-center items-center gap-2 whitespace-nowrap">
+        <i data-lucide="headset" class="size-5 text-primary"></i>
+        <h3 class="font-semibold text-base">Canais de atendimento</h3>
+      </div>
+
+      <hr class="bg-muted my-3">
+
+      <div class="space-y-2">
+        <% if has_socials %>
+          <% for pair in socials %>
+            <% assign social = pair[0] %>
+            <% assign social_url = pair[1] %>
+            <% if social_url %>
+              <% assign social_image = '/public/assets/images/brands/' | append: social | append: '.svg' %>
+              <% assign social_name = social | capitalize %>
+              
+              <% if social == 'whatsapp' %>
+                <% assign social_color = '#25D366' %>
+              <% elsif social == 'discord' %>
+                <% assign social_color = '#5865F2' %>
+              <% elsif social == 'telegram' %>
+                <% assign social_color = '#0088CC' %>
+              <% elsif social == 'instagram' %>
+                <% assign social_color = '#C13584' %>
+              <% elsif social == 'twitter' %>
+                <% assign social_color = '#1DA1F2' %>
+              <% elsif social == 'youtube' %>
+                <% assign social_color = '#FF0000' %>
+              <% elsif social == 'facebook' %>
+                <% assign social_color = '#1877F2' %>
+              <% elsif social == 'tiktok' %>
+                <% assign social_color = '#ffffff' %>
+              <% else %>
+                <% assign social_color = 'currentColor' %>
+              <% endif %>
+              
+              <a 
+                href="<%= social_url %>" 
+                target="_blank" 
+                class="flex items-center justify-between gap-3 p-3 rounded-lg hover:bg-muted transition-colors group"
+              >
+                <svg 
+                  class="size-5" 
+                  style="mask-position:center;mask-repeat:no-repeat;mask-size:contain;
+                  mask-image:url('<%= social_image | cdn %>');
+                  -webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:contain;
+                  -webkit-mask-image:url('<%= social_image | cdn %>');
+                  background-color: <%= social_color %>;"
+                ></svg>
+                <div class="flex-1 min-w-0">
+                  <div class="font-semibold text-sm"><%= social_name %></div>
+                </div>
+                <i data-lucide="external-link" class="size-4 text-muted-foreground group-hover:text-foreground transition-colors"></i>
+              </a>
+            <% endif %>
+          <% endfor %>
+        <% endif %>
+      </div>
+      
+      <% if has_socials and store.business.email %>
+        <hr class="bg-muted my-3">
+      <% endif %>
+
+      <% if store.business.email %>
+        <a 
+          href="mailto:<%= store.business.email %>" 
+          class="flex items-center justify-between gap-3 p-3 rounded-lg hover:bg-muted transition-colors group"
+        >
+          <i data-lucide="mail" class="size-5 text-primary"></i>
+          <div class="flex-1 min-w-0">
+            <div class="font-semibold text-sm">Email</div>
+            <div class="text-xs text-muted-foreground"><%= store.business.email %></div>
+          </div>
+          <i data-lucide="external-link" class="size-4 text-muted-foreground group-hover:text-foreground transition-colors"></i>
+        </a>
+      <% endif %>
+
+      <% if has_hours %>
+        <% if has_socials or store.business.email %>
+          <hr class="bg-muted my-3">
+        <% endif %>
+        <div class="px-3 pb-1">
+          <div class="flex items-center justify-center gap-2 mb-2.5 whitespace-nowrap">
+            <i data-lucide="clock" class="size-5 text-primary"></i>
+            <h3 class="font-semibold text-base">Horário de atendimento</h3>
+          </div>
+          <% render 'components/business-hours-list' %>
+        </div>
+      <% endif %>
+    </div>
+  </div>
+
+  <script>
+    const supportMenu = document.getElementById("support-menu")
+    const supportButton = document.getElementById("support-button")
+    
+    function openSupportMenu() {
+      supportButton.setAttribute("data-state", "open")
+
+      supportMenu.classList.remove("invisible")
+      setTimeout(() => {
+        supportMenu.classList.remove("scale-75", "opacity-0")
+        supportMenu.classList.add("scale-100", "opacity-100")
+      }, 1);
+    }
+
+    function closeSupportMenu() {
+      supportButton.setAttribute("data-state", "closed")
+
+      supportMenu.classList.remove("scale-100", "opacity-100")
+      supportMenu.classList.add("scale-75", "opacity-0")
+      setTimeout(() => {
+        supportMenu.classList.add("invisible")
+      }, 199);
+    }
+
+    function handleSupportMenu() {
+      if (supportMenu.classList.contains("invisible")) {
+        openSupportMenu()
+      } else {
+        closeSupportMenu()
+      }
+    }
+
+    window.addEventListener("click", (event) => {
+      const isClickInsideMenu = supportMenu.contains(event.target);
+      const isClickOnButton = supportButton.contains(event.target);
+
+      if (!isClickInsideMenu && !isClickOnButton) {
+        closeSupportMenu();
+      }
+    });
+  </script>
+<% endif %>

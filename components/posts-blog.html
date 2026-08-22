@@ -1,0 +1,48 @@
+<% assign is_blog_page = blog_page | default: false %>
+
+<% if is_blog_page %>
+  <% assign posts_limit = 12 %>
+<% else %>
+  <% assign posts_limit = 3 %>
+<% endif %>
+
+<% load "posts", page: query.page, limit: posts_limit %>
+
+<% if posts.data and posts.data.size > 0 %>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+    <% for post in posts.data %>
+      <% centralcart
+        assign index = forloop.index0
+        assign delay = index | modulo: 3 | times: 0.15
+      centralcart %>
+
+      <div class="reveal-fade-up" style="--delay: <%= delay %>s;">
+        <% render "components/post-card", post: post %>
+      </div>
+    <% endfor %>
+  </div>
+
+  <% if is_blog_page %>
+    <% render "components/pagination", meta: posts.meta, label: "post" %>
+  <% endif %>
+<% else %>
+  <% if is_blog_page %>
+    <div class="flex flex-col items-center text-center gap-4 py-24">
+      <div class="size-14 rounded-cc bg-muted backdrop-blur-sm flex items-center justify-center border">
+        <i data-lucide="book-dashed" class="size-7 text-primary"></i>
+      </div>
+
+      <h2 class="text-2xl md:text-3xl font-bold">Nenhuma postagem por aqui</h2>
+      <p class="text-muted-foreground max-w-prose">
+        Ainda não temos publicações. Volte em breve para conferir as novidades da loja.
+      </p>
+
+      <div class="flex gap-3 mt-2">
+        <a href="/" class="btn-primary h-10 px-6">
+          <i data-lucide="home" class="size-5"></i>
+          Voltar ao início
+        </a>
+      </div>
+    </div>
+  <% endif %>
+<% endif %>

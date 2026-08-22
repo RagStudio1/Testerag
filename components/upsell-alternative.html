@@ -1,0 +1,36 @@
+<div class="ml-4 rounded-cc border-2 border-dashed border-primary/50 bg-primary/[0.05] p-3">
+  <div class="flex items-center gap-1.5 mb-2">
+    <i data-lucide="sparkles" class="size-4 text-primary"></i>
+    <p class="text-xs font-bold uppercase tracking-wide text-primary">Oferta especial</p>
+  </div>
+
+  <div class="flex items-end justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <div class="size-11 rounded-cc border bg-background overflow-hidden flex items-center justify-center shrink-0">
+        ${
+          package.image
+            ? `<img src="${package.image}" class="size-full object-cover" />`
+            : `<i data-lucide="package" class="size-5 opacity-70"></i>`
+        }
+      </div>
+
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-medium truncate">${package.name}</div>
+        <div class="text-xs">
+          ${
+            package.upsell.has_discount
+              ? `<span class="line-through text-muted-foreground mr-1">${CentralCart.formatPrice(package.upsell.original_price, store.currency)}</span>`
+              : ``
+          }
+          <span class="font-semibold text-primary">${CentralCart.formatPrice(package.pricing.price, store.currency)}</span>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" data-upsell-add="${package.id}" data-upsell-trigger="${package.upsell.upsell_trigger_id ?? ''}" data-upsell-type="ALTERNATIVE"
+      class="shrink-0 inline-flex items-center gap-1.5 rounded-cc bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90">
+      <i data-lucide="arrow-left-right" class="size-4"></i>
+      Garantir
+    </button>
+  </div>
+</div>

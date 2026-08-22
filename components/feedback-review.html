@@ -1,0 +1,28 @@
+<% assign reviewer = feedback.client_name | default: 'Cliente' %>
+<% assign parts = reviewer | split: ' ' %>
+<% assign initials = parts.first | slice: 0 %>
+<% if parts.size > 1 %>
+  <% assign last_initial = parts.last | slice: 0 %>
+  <% assign initials = initials | append: last_initial %>
+<% endif %>
+<div class="flex gap-3" data-rating="<%= feedback.rating %>">
+  <div class="size-9 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0">
+    <span class="text-primary font-semibold text-xs uppercase"><%= initials %></span>
+  </div>
+  <div class="min-w-0 flex-1">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-sm font-semibold truncate"><%= reviewer %></p>
+      <% if feedback.date_label %>
+        <span class="flex-shrink-0 text-xs text-muted-foreground"><%= feedback.date_label %></span>
+      <% endif %>
+    </div>
+    <div class="flex items-center gap-0.5 mt-0.5">
+      <% for i in (1..5) %>
+        <i data-lucide="star" class="size-3 <% if i <= feedback.rating %>text-primary fill-primary<% else %>text-muted-foreground/30<% endif %>"></i>
+      <% endfor %>
+    </div>
+    <p class="mt-1.5 text-sm text-muted-foreground">
+      <% if feedback.message %><%= feedback.message %><% else %><span class="italic opacity-70">Sem comentário</span><% endif %>
+    </p>
+  </div>
+</div>

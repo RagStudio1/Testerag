@@ -1,0 +1,83 @@
+<% load "feedbacks", list: true, limit: 10 %>
+
+<% if feedback_settings and feedback_settings.active and feedbacks and feedbacks.size > 0 %>
+  <section class="container py-12">
+
+    <div class="flex flex-col justify-center items-center mb-6 text-center">
+      <p class="text-3xl md:text-4xl font-bold leading-tight mb-1">Depoimentos de clientes</p>
+      <p class="text-muted-foreground text-base max-w-2xl mx-auto mb-4">
+        Experiências reais de quem já confiou na nossa loja
+      </p>
+    </div>
+
+    <div class="relative">
+      <div id="feedback-slider-1" class="keen-slider mb-4 p-1">
+        <% for feedback in feedbacks %>
+          <% assign reviewer = feedback.client_name | default: 'Cliente' %>
+          <% assign parts = reviewer | split: ' ' %>
+          <% assign initials = parts.first | slice: 0 %>
+          <% if parts.size > 1 %>
+            <% assign last_initial = parts.last | slice: 0 %>
+            <% assign initials = initials | append: last_initial %>
+          <% endif %>
+          <% assign rating = feedback.rating %>
+          <div class="keen-slider__slide">
+            <div class="group h-full mx-2 flex flex-col gap-4 rounded-cc border bg-background backdrop-blur-sm p-6 transition-colors duration-300">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="size-10 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center flex-shrink-0">
+                    <span class="text-primary font-semibold text-sm uppercase"><%= initials %></span>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-foreground font-semibold text-sm leading-tight truncate"><%= reviewer %></p>
+                    <% if feedback.date_label %>
+                      <p class="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                        <i data-lucide="calendar" class="size-3"></i>
+                        <%= feedback.date_label %>
+                      </p>
+                    <% endif %>
+                  </div>
+                </div>
+                <div class="flex flex-shrink-0 items-center gap-0.5">
+                  <% for i in (1..5) %>
+                    <i data-lucide="star" class="size-4 <% if i <= rating %>text-primary fill-primary<% else %>text-muted-foreground/20 fill-muted-foreground/10<% endif %>"></i>
+                  <% endfor %>
+                </div>
+              </div>
+
+              <p class="flex-1 text-sm leading-relaxed text-muted-foreground"><%= feedback.message %></p>
+
+              <% if feedback.product %>
+                <% assign product = feedback.product %>
+                <div class="border-t border-border pt-4">
+                  <% if product.slug %>
+                    <a href="/package/<%= product.slug %>" class="group/prod -mx-1 flex items-center gap-3 rounded-cc p-1 transition-colors border hover:bg-muted">
+                  <% else %>
+                    <div class="-mx-3 flex items-center gap-3 px-3 py-2">
+                  <% endif %>
+                      <div class="size-7 rounded-md bg-background border overflow-hidden flex-shrink-0 flex items-center justify-center">
+                        <% if product.image %>
+                          <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-full object-cover" loading="lazy">
+                        <% else %>
+                          <i data-lucide="package" class="size-4 text-muted-foreground"></i>
+                        <% endif %>
+                      </div>
+                      <span class="flex-1 min-w-0 truncate text-xs font-medium text-foreground/90"><%= product.name %></span>
+                      <% if product.slug %>
+                        <span class="flex flex-shrink-0 items-center gap-0.5 text-xs font-semibold text-primary">
+                          Ver <i data-lucide="chevron-right" class="size-3.5"></i>
+                        </span>
+                      <% endif %>
+                  <% if product.slug %></a><% else %></div><% endif %>
+                </div>
+              <% endif %>
+            </div>
+          </div>
+        <% endfor %>
+      </div>
+      <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent pointer-events-none z-10"></div>
+      <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent pointer-events-none z-10"></div>
+    </div>
+
+  </section>
+<% endif %>

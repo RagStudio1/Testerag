@@ -1,0 +1,26 @@
+<div class="flex items-center gap-3 rounded-cc border p-3 bg-muted backdrop-blur-sm">
+  <div class="size-12 rounded-cc border bg-background overflow-hidden flex items-center justify-center shrink-0">
+    ${
+      package.image
+        ? `<img src="${package.image}" alt="${package.name}" class="size-full object-cover" />`
+        : `<i data-lucide="package" class="size-5 text-muted-foreground"></i>`
+    }
+  </div>
+
+  <div class="flex-1 min-w-0">
+    <p class="text-sm font-medium truncate">${package.name}</p>
+    <p class="text-xs">
+      ${
+        package.upsell.has_discount
+          ? `<span class="line-through text-muted-foreground mr-1">${CentralCart.formatPrice(package.upsell.original_price, store.currency)}</span>`
+          : ``
+      }
+      <span class="font-semibold text-primary">${CentralCart.formatPrice(package.pricing.price, store.currency)}</span>
+    </p>
+  </div>
+
+  <button type="button" data-post-upsell="${package.id}" class="btn-primary h-8 px-3 text-xs shrink-0">
+    <i data-lucide="shopping-cart" class="size-4"></i>
+    Aproveitar
+  </button>
+</div>

@@ -1,0 +1,38 @@
+<div class="flex items-center gap-3 p-3" data-upsell-id="${package.id}" data-package-id="${package.id}">
+  <div class="size-12 rounded-cc border bg-background overflow-hidden flex items-center justify-center shrink-0">
+    ${
+      package.image
+        ? `<img src="${package.image}" class="size-full object-cover" />`
+        : `<i data-lucide="package" class="size-5 opacity-70"></i>`
+    }
+  </div>
+
+  <div class="flex-1 min-w-0">
+    <div class="text-sm font-medium truncate">${package.name}</div>
+    <div class="text-xs">
+      ${
+        package.upsell.has_discount
+          ? `<span class="line-through text-muted-foreground mr-1">${CentralCart.formatPrice(package.upsell.original_price, store.currency)}</span>`
+          : ``
+      }
+      <span class="font-semibold text-primary">${CentralCart.formatPrice(package.pricing.price, store.currency)}</span>
+    </div>
+  </div>
+
+  ${
+    package.upsell.in_cart
+      ? `<div class="flex items-center gap-2 shrink-0" data-controls>
+          <div class="flex items-center h-7 rounded-cc border overflow-hidden">
+            <button type="button" class="size-7 grid place-items-center transition hover:bg-foreground/5" data-cart-action="decrease"><i data-lucide="minus" class="size-4"></i></button>
+            <input type="text" class="text-xs h-full w-9 bg-transparent border-border focus-visible:ring-0 rounded-none border-y-0 px-0 text-center" value="${package.cart_item.quantity}" data-cart-action="input" />
+            <button type="button" class="size-7 grid place-items-center transition hover:bg-foreground/5" data-cart-action="increase"><i data-lucide="plus" class="size-4"></i></button>
+          </div>
+          <button type="button" class="border rounded-cc size-7 grid place-items-center bg-red-500/10 text-red-500" data-cart-action="remove"><i data-lucide="x" class="size-4"></i></button>
+        </div>`
+      : `<button type="button" data-upsell-add="${package.id}" data-upsell-trigger="${package.upsell.upsell_trigger_id ?? ''}" data-upsell-type="${package.upsell.type ?? ''}"
+          class="shrink-0 inline-flex items-center gap-1.5 rounded-cc px-3 py-1.5 text-xs font-semibold transition bg-primary text-primary-foreground hover:opacity-90">
+          <i data-lucide="plus" class="size-4"></i>
+          Adicionar
+        </button>`
+  }
+</div>

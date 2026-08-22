@@ -1,0 +1,42 @@
+<% comment %>
+  Lista de horário de atendimento agrupada por horário compartilhado (ex.: "Seg, qua e qui").
+  Usa store.business.hours.days. Renderizado no support-dropdown e no order.html.
+  rendered_sigs guarda as assinaturas já exibidas pra cada grupo sair só uma vez.
+<% endcomment %>
+<div class="space-y-1.5">
+  <% assign rendered_sigs = '' %>
+  <% for day in store.business.hours.days %>
+    <% if day.active %><% assign sig = day.open | append: '@' | append: day.close %><% else %><% assign sig = 'closed' %><% endif %>
+    <% assign sig_key = '|' | append: sig | append: '|' %>
+    <% unless rendered_sigs contains sig_key %>
+      <% assign rendered_sigs = rendered_sigs | append: sig_key %>
+      <% assign parts = '' %><% assign gc = 0 %><% assign single_full = '' %>
+      <% for d in store.business.hours.days %>
+        <% if d.active %><% assign d_sig = d.open | append: '@' | append: d.close %><% else %><% assign d_sig = 'closed' %><% endif %>
+        <% if d_sig == sig %>
+          <% case d.day %>
+            <% when 'mon' %><% assign sc = 'Seg' %><% assign fl = 'Segunda' %>
+            <% when 'tue' %><% assign sc = 'Ter' %><% assign fl = 'Terça' %>
+            <% when 'wed' %><% assign sc = 'Qua' %><% assign fl = 'Quarta' %>
+            <% when 'thu' %><% assign sc = 'Qui' %><% assign fl = 'Quinta' %>
+            <% when 'fri' %><% assign sc = 'Sex' %><% assign fl = 'Sexta' %>
+            <% when 'sat' %><% assign sc = 'Sáb' %><% assign fl = 'Sábado' %>
+            <% else %><% assign sc = 'Dom' %><% assign fl = 'Domingo' %>
+          <% endcase %>
+          <% if gc == 0 %><% assign parts = sc %><% assign single_full = fl %><% else %><% assign sl = sc | downcase %><% assign parts = parts | append: ', ' | append: sl %><% endif %>
+          <% assign gc = gc | plus: 1 %>
+        <% endif %>
+      <% endfor %>
+      <% comment %> 1 dia => nome completo; vários => 1º maiúsculo, resto minúsculo, " e " antes do último. <% endcomment %>
+      <% if gc == 1 %><% assign group_label = single_full %><% else %><% assign group_label = parts | replace_last: ', ', ' e ' %><% endif %>
+      <div class="flex items-center justify-between gap-6 text-sm">
+        <span class="font-medium whitespace-nowrap"><%= group_label %></span>
+        <% if day.active %>
+          <span class="text-muted-foreground whitespace-nowrap"><%= day.open %> – <%= day.close %></span>
+        <% else %>
+          <span class="text-muted-foreground">Fechado</span>
+        <% endif %>
+      </div>
+    <% endunless %>
+  <% endfor %>
+</div>

@@ -1,0 +1,142 @@
+<% layout "layouts/layout", page_title: 'Home' %>
+
+<div class="space-y-6 py-12">
+  <% assign hero_banners = config.hero_banners %>
+  <% assign hero_image = hero_banners.first | default: config.hero_banner %>
+
+  <% if hero_image %>
+    <section class="container">
+      <% if hero_banners.size > 1 %>
+        <div id="hero-banner" class="group relative">
+          <div id="hero-banner-slider" class="keen-slider aspect-[1400/370] overflow-hidden rounded-2xl bg-muted">
+            <% for hero_banner in hero_banners %>
+              <div class="keen-slider__slide">
+                <img src="<%= hero_banner %>" <% unless forloop.first %>loading="lazy"<% endunless %> class="w-full h-full object-cover pointer-events-none select-none">
+              </div>
+            <% endfor %>
+          </div>
+
+          <button
+            type="button"
+            data-hero-prev
+            aria-label="Banner anterior"
+            class="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 size-9 items-center justify-center rounded-full
+            border bg-background/80 shadow-sm backdrop-blur transition hover:bg-background sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <button
+            type="button"
+            data-hero-next
+            aria-label="Próximo banner"
+            class="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 size-9 items-center justify-center rounded-full
+            border bg-background/80 shadow-sm backdrop-blur transition hover:bg-background sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+
+          <div id="hero-banner-dots" class="absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-1.5"></div>
+        </div>
+      <% else %>
+        <img src="<%= hero_image %>" class="w-full rounded-2xl object-cover pointer-events-none select-none">
+      <% endif %>
+    </section>
+  <% endif %>
+
+  <% assign hide_headline = config.headline == blank and config.sub_headline == blank %>
+
+  <% unless hide_headline %>
+    <section class="container py-8 flex items-center justify-center">
+      <div class="flex flex-col items-center text-center">
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl lg:max-w-2xl font-bold mb-4">
+          <% assign headline = config.headline | replace: '[', '<span class="text-primary">' | replace: ']', '</span>' %>
+          <%= headline %>
+        </h1>
+
+        <p class="max-w-[600px] text-muted-foreground mb-8"><%= config.sub_headline %></p>
+
+        <div class="flex gap-2 items-center text-sm">
+          <a href="#store" class="btn-primary h-10">Ver produtos <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+
+          <% if config.contact_link != blank %>
+            <a href="<%= config.contact_link %>" target="_blank" class="btn-secondary h-10">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              Contato
+            </a>
+          <% endif %>
+        </div>
+      </div>
+    </section>
+  <% endunless %>
+
+  <% assign categories_with_image = categories | where_exp: "category", "category.image != null" %>
+
+  <% if categories_with_image.size > 0 %>
+    <section class="container pt-6">
+      <h2 class="mb-4 font-bold text-2xl">Categorias populares</h2>
+
+      <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-7 gap-3 mt-4">
+        <% for category in categories_with_image %>
+          <a 
+            href="/category/<%= category.slug %>" 
+            class="bg-background border hover:bg-secondary/80 rounded-cc aspect-[187/250] flex items-end justify-center py-8 px-2 relative 
+            overflow-hidden cursor-pointer ring-offset-secondary hover:ring-2 ring-secondary transition-all group"
+          >
+            <img 
+              src="<%= category.image %>" 
+              class="absolute top-0 left-0 w-full h-full select-none object-cover group-hover:scale-105 transition-all ease-in-out" 
+              style="mask-image: linear-gradient(rgb(0, 0, 0) 5%, transparent 95%)"
+              loading="lazy"
+              alt="<%= category.name %>"
+            >
+            <span class="text-sm sm:text-lg font-semibold text-center z-10">
+              <%= category.name %>
+            </span>
+          </a>
+        <% endfor %>
+      </div>
+    </section>
+  <% endif %>
+
+  <section id="store" class="container pb-12 relative scroll-m-24">
+    <% if config.floating_categories %>
+      <% render "components/categories-sidebar" %>
+    <% endif %>
+
+    <div id="categories-container" class="mt-12 relative">
+      <div class="space-y-12 sm:space-y-20">
+        <% for category in categories %>
+          <% render "components/category-loader", category: category %>
+
+          <% assign sub_filter = category.sub_categories | where_exp: "sub_category", "sub_category.id != category.id" %>
+          <% for sub_category in sub_filter %>
+            <% render "components/category-loader", category: sub_category %>
+          <% endfor %>
+        <% endfor %>
+      </div>
+    </div>
+  </section>
+
+  <% load "posts", page: 1, limit: 3 %>
+
+  <% if posts.data and posts.data.size > 0 %>
+    <section class="container">
+      <div class="flex items-center justify-between gap-4 mb-4">
+        <div>
+          <h2 class="font-bold text-2xl">Últimas postagens</h2>
+          <p class="text-sm text-muted-foreground mt-1">Fique por dentro das novidades da loja.</p>
+        </div>
+
+        <a href="/blog" class="btn-secondary h-10 shrink-0">
+          <span class="hidden sm:inline">Ver todas</span>
+          <i data-lucide="arrow-right" class="size-4"></i>
+        </a>
+      </div>
+
+      <% render "components/posts-blog", blog_page: false %>
+    </section>
+  <% endif %>
+
+  <% render "components/feedbacks" %>
+</div>

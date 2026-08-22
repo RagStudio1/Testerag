@@ -1,0 +1,48 @@
+<% layout "layouts/layout", page_title: category.name %>
+
+<% load "packages", category_id: category.id, limit: 1000 %>
+
+<div class="container py-12">
+  <div class="flex flex-col gap-4">
+    <div class="flex items-center gap-4">
+      <a href="/" class="w-9 h-9 flex items-center justify-center rounded-lg border bg-background hover:bg-muted transition">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </a>
+      <h3 class="text-2xl font-bold"><%= category.name %></h3>
+    </div>
+
+    <% if category.banner %>
+      <img alt="<%= category.name %>" src="<%= category.banner %>" class="w-full h-full object-cover rounded-lg aspect-[6/2] md:aspect-[14/3]" loading="lazy" />
+    <% endif %>
+  </div>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-4 mt-4 sm:mt-8">
+    <% for package in packages.data %>
+      <% centralcart
+        assign index = forloop.index0
+        assign delay = index | modulo: 5 | times: 0.15
+      centralcart %>
+
+      <div class="reveal-fade-up" style="--delay: <%= delay %>s;">
+        <% assign is_highlighted = false %>
+        <% assign highlight_effect = nil %>
+        <% for group in config.highlight_groups %>
+          <% if group.packages contains package.id %>
+            <% assign is_highlighted = true %>
+            <% assign highlight_effect = group.effect %>
+          <% endif %>
+        <% endfor %>
+        <% render "components/package-card", package: package, is_highlighted: is_highlighted, highlight_effect: highlight_effect %>
+      </div>
+    <% endfor %>
+  </div>
+
+  <% assign sub_categories = category.sub_categories | where_exp: "sub_category", "sub_category.id != category.id" %>
+  <% if sub_categories.size > 0 %>
+    <div class="space-y-24 mt-12">
+      <% for sub_category in sub_categories %>
+        <% render "components/category-loader", category: sub_category %>
+      <% endfor %>
+    </div>
+  <% endif %>
+</div>
