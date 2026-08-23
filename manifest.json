@@ -20,7 +20,7 @@
       "type": "script",
       "language": "javascript",
       "uuid": "77ed3b63-a139-479b-a744-dd4d5f36fbfc",
-      "entry": "scripts/scripts/items/items/loader.js",
+      "entry": "scripts/main.js",
       "version": [1, 0, 0]
     }
   ],
