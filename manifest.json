@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "metadata": {
+    "authors": ["gameza_src"],
+    "header": {
+      "name": "§bVEX - §fESSENTIAIS V6.0.0 BP PACK",
+      "description": "§aPRIV Pack by gameza_src, API Beta§r -\n§dJoin our discord server!\n§9https://discord.com/invite/tECQYc3C7E",
+      "min_engine_version": [1, 19, 50],
+      "uuid": "ed13f983-05b8-4a56-8c25-c0c7613574e2",
+      "version": [6, 0, 0]
+    }
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d1b9a5a9-f74c-47eb-918c-2c379f3dd533",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "77ed3b63-a139-479b-a744-dd4d5f36fbfc",
+      "entry": "scripts/scripts/items/items/loader.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "beta"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "beta"
+    }
+  ]
+}
